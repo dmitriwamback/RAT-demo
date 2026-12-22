@@ -34,7 +34,7 @@
     ./rat_host
 ```
 
-<p>Secondly, change the IP address in main.cpp to the host IP address. Run the target (or client side) application afterwards. This is the software that connects to the host via sockets using the TCP protocol.</p>
+<p>Secondly, change the IP address in <code>rat_target/main.cpp</code> to the host IP address. Run the target (or client side) application afterwards. This is the software that connects to the host via sockets using the TCP protocol.</p>
 
 ```c++
     std::string host = "x.x.x.x", port = "8080";
