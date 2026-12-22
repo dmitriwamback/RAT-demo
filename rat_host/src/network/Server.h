@@ -28,6 +28,7 @@ public:
 private:
     void HandleClient(int client_fd, std::string addr);
     void Log(const std::string& msg);
+    void PrintHostIP();
     int listen_fd = -1;
     std::atomic<bool> running{false};
     std::atomic<int> clientCount{0};

@@ -30,7 +30,7 @@ int main() {
 
     Client client = Client();
 
-    std::string host = "192.168.0.19", port = "8080";
+    std::string host = "192.168.0.14", port = "8080";
 
     client.Connect(host, port);
     client.Listen();
@@ -41,7 +41,4 @@ int main() {
             std::cout << command << std::endl;
         }
     }
-
-    //std::string result = execute("ls");
-    //std::cout << result << std::endl;
 }

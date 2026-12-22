@@ -47,7 +47,7 @@ bool Client::Connect(std::string &host, std::string &port) {
     hints.ai_socktype = SOCK_STREAM;
 
     if (int rc = getaddrinfo(host.c_str(), port.c_str(), &hints, &result); rc != 0) {
-        std::cerr << "getaddrinfo error: " << std::endl << std::endl << std::endl;
+        std::cerr << "getaddrinfo error: " << std::endl;
         return false;
     }
 

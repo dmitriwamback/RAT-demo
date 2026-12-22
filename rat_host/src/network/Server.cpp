@@ -11,6 +11,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <iostream>
+#include <ifaddrs.h>
 
 Server::~Server() {
     Stop();
@@ -45,7 +46,7 @@ bool Server::Start(const std::string& port) {
     }
 
     int opt = 1;
-    setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, (const char*)&opt, sizeof(opt));
+    setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
     if (bind(listen_fd, result->ai_addr, result->ai_addrlen) < 0 || listen(listen_fd, SOMAXCONN) < 0) {
         perror("bind");
@@ -58,6 +59,8 @@ bool Server::Start(const std::string& port) {
 
     running = true;
     Log("Running on port " + port);
+
+    PrintHostIP();
 
     return true;
 }
@@ -147,4 +150,30 @@ void Server::Broadcast(const std::string &message) {
 std::vector<int> Server::ClientIds() {
     std::lock_guard<std::mutex> lock(clientMutex);
     return client_fds;
+}
+
+void Server::PrintHostIP() {
+#if defined(__APPLE__) || defined(__linux__)
+    ifaddrs *addrs = nullptr;
+    getifaddrs(&addrs);
+
+    for (ifaddrs *p = addrs; p != nullptr; p = p->ifa_next) {
+        if (!p->ifa_addr) {
+            continue;
+        }
+        if (p->ifa_addr->sa_family != AF_INET) {
+            continue;
+        }
+
+        char ip[INET_ADDRSTRLEN];
+        auto* sin = reinterpret_cast<sockaddr_in*>(p->ifa_addr);
+        inet_ntop(AF_INET, &sin->sin_addr, ip, sizeof(ip));
+
+        std::cout << p->ifa_name << " : " << ip << std::endl;
+    }
+    freeifaddrs(addrs);
+
+#elif defined(_WIN32)
+
+#endif
 }
